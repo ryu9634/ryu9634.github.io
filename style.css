@@ -387,10 +387,6 @@ nav a.active {
   border-radius: 0.3rem;
 }
 
-.career-head-side {
-  margin-top: 1rem;
-}
-
 .toc {
   margin-top: 0.7rem;
   border-top: 2px solid var(--primary-dark);
@@ -575,6 +571,11 @@ nav a.active {
 
 .p-links a:hover {
   background: #fff;
+}
+
+/* "(이어서)" 장: 첫 장과 이름·설명 위치가 같도록 자리만 차지한다 */
+.p-ghost {
+  visibility: hidden;
 }
 
 .p-main {
@@ -1040,6 +1041,10 @@ nav a.active {
 
   .p-title {
     font-size: 1.5rem;
+  }
+
+  .p-ghost {
+    display: none;
   }
 
   .p-main {

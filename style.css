@@ -387,10 +387,6 @@ nav a.active {
   border-radius: 0.3rem;
 }
 
-.career-head-side {
-  margin-top: 1rem;
-}
-
 .toc {
   margin-top: 0.7rem;
   border-top: 2px solid var(--primary-dark);

@@ -13,8 +13,8 @@
   --card-bg: #fdfefd;
   --hero-paper: #d3ebda;
   --side: #f59e0b;
-  --header-h: 3.6rem;
-  --pad-x: 5rem;
+  --header-h: 3.2rem;
+  --pad-x: 4.2rem;
   --radius: 1rem;
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --font-en: 'Poppins', sans-serif;
@@ -33,7 +33,7 @@
   PPT 처럼 같은 구도로 한 화면에 들어오게 한다. 치수는 전부 rem 으로 잡는다.
 */
 html {
-  font-size: clamp(12px, min(1.05vw, 1.9vh), 26px);
+  font-size: clamp(12px, min(1.1vw, 1.98vh), 26px);
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
   overflow-x: clip;
@@ -136,7 +136,7 @@ nav a.active {
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
-  padding: calc(var(--header-h) + 2.6rem) var(--pad-x) 3.4rem;
+  padding: calc(var(--header-h) + 1.8rem) var(--pad-x) 2.4rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -154,7 +154,7 @@ nav a.active {
 }
 
 .s-head {
-  margin-bottom: 2.6rem;
+  margin-bottom: 2rem;
 }
 
 .s-head h2 {
@@ -322,16 +322,17 @@ nav a.active {
 
 .slide-career,
 .slide-profile {
-  padding-top: calc(var(--header-h) + 1.5rem);
-  padding-bottom: 3rem;
+  padding-top: calc(var(--header-h) + 1rem);
+  padding-bottom: 1.8rem;
 }
 
 .slide-career .s-head {
-  margin-bottom: 1.4rem;
+  margin-bottom: 1rem;
 }
 
 .slide-career .s-head h2 {
-  font-size: 2.1rem;
+  margin-top: 0.2rem;
+  font-size: 1.9rem;
 }
 
 .career-cols {
@@ -344,12 +345,12 @@ nav a.active {
 .career-col {
   background: var(--card-bg);
   border-radius: var(--radius);
-  padding: 1.6rem 1.7rem 1.2rem;
+  padding: 1.2rem 1.5rem 0.7rem;
 }
 
 .career-date {
   font-family: var(--font-en);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--primary-light);
@@ -382,7 +383,7 @@ nav a.active {
 
 .career-role {
   margin-top: 0.3rem;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   line-height: 1.6;
   color: var(--text-light);
 }
@@ -390,7 +391,7 @@ nav a.active {
 .career-award {
   display: inline-block;
   margin-top: 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #92400e;
   background: #fef3c7;
@@ -399,11 +400,11 @@ nav a.active {
 }
 
 .career-head-side {
-  margin-top: 1.4rem;
+  margin-top: 1rem;
 }
 
 .toc {
-  margin-top: 0.9rem;
+  margin-top: 0.7rem;
   border-top: 2px solid var(--primary-dark);
 }
 
@@ -415,7 +416,7 @@ nav a.active {
 .toc div {
   position: relative;
   display: block;
-  padding: 0.6rem 2.4rem 0.6rem 0;
+  padding: 0.5rem 1.8rem 0.5rem 0;
 }
 
 .toc b {
@@ -428,8 +429,8 @@ nav a.active {
 
 .toc span {
   display: block;
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 0.88rem;
+  line-height: 1.45;
   color: var(--text-light);
 }
 
@@ -451,7 +452,7 @@ nav a.active {
 
 .toc .toc-group {
   padding: 0.55rem 0 0.2rem;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--primary-light);
@@ -465,14 +466,14 @@ nav a.active {
 .slide-project {
   padding: 0;
   display: grid;
-  grid-template-columns: 29rem minmax(0, 1fr);
+  grid-template-columns: 27rem minmax(0, 1fr);
   background: var(--card-bg);
 }
 
 .p-side {
   background: var(--primary-dark);
   color: #fff;
-  padding: calc(var(--header-h) + 2.6rem) 2.8rem 3.4rem var(--pad-x);
+  padding: calc(var(--header-h) + 1.8rem) 2.4rem 2.4rem var(--pad-x);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -498,7 +499,7 @@ nav a.active {
 }
 
 .p-kind {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   padding: 0.18rem 0.6rem;
   border-radius: 0.3rem;
@@ -539,7 +540,7 @@ nav a.active {
 }
 
 .p-meta dt {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--accent);
@@ -557,7 +558,7 @@ nav a.active {
 }
 
 .chips span {
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   padding: 0.18rem 0.6rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
@@ -571,7 +572,7 @@ nav a.active {
 }
 
 .p-links a {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--primary-dark);
   background: #d8f3dc;
@@ -589,7 +590,7 @@ nav a.active {
 }
 
 .p-main {
-  padding: calc(var(--header-h) + 2.2rem) var(--pad-x) 3.6rem 3.4rem;
+  padding: calc(var(--header-h) + 1.4rem) var(--pad-x) 1.6rem 3rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -610,7 +611,7 @@ nav a.active {
 }
 
 .blk h3 {
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--primary);
   padding-bottom: 0.45rem;
@@ -766,7 +767,7 @@ nav a.active {
 
 .col-title {
   font-family: var(--font-en);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -790,7 +791,7 @@ nav a.active {
 
 .profile-details dt {
   font-family: var(--font-en);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -820,7 +821,7 @@ nav a.active {
 
 .profile-extra-list em {
   font-style: normal;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
   margin-left: 0.35rem;
 }
@@ -828,7 +829,7 @@ nav a.active {
 .profile-extra-date,
 .timeline-date {
   font-family: var(--font-en);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -852,7 +853,7 @@ nav a.active {
 }
 
 .tl-sub {
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -867,16 +868,20 @@ nav a.active {
   color: var(--text-muted);
 }
 
-/* ===== Pager (페이지 번호 / 이전·다음) ===== */
+/* ===== Pager (페이지 번호 / 이전·다음) =====
+   오른쪽 여백 안에 세로로 세워, 어떤 슬라이드에서도 본문 글자를 가리지 않게 한다. */
 .pager {
   position: fixed;
-  right: var(--pad-x);
-  bottom: 1.3rem;
+  right: calc((var(--pad-x) - 2.5rem) / 2);
+  top: calc(50% + var(--header-h) / 2);
+  transform: translateY(-50%);
   z-index: 900;
+  width: 2.5rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem;
+  gap: 0.4rem;
+  padding: 0.3rem 0;
   background: rgba(253, 254, 253, 0.92);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -887,20 +892,23 @@ nav a.active {
 }
 
 .pager-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-family: var(--font-en);
   font-size: 0.8rem;
+  line-height: 1.5;
   color: var(--text-muted);
-  min-width: 4.2rem;
-  text-align: center;
 }
 
 .pager-count b {
   color: var(--primary-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 .pager-btn {
-  width: 2rem;
-  height: 2rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border: 0;
   border-radius: 50%;
   background: var(--bg-alt);
@@ -936,7 +944,7 @@ nav a.active {
   }
 
   html {
-    font-size: 15px;
+    font-size: 16px;
     scroll-snap-type: none;
     scroll-padding-top: var(--header-h);
   }

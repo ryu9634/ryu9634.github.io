@@ -7,7 +7,7 @@
 ## 구성
 
 ```
-index.html            전체 내용 (슬라이드 19장: Cover / About / Career / 프로젝트 13건 / Stacks / Profile)
+index.html            전체 내용 (슬라이드 18장: Cover / About / Career / 프로젝트 12건 / Stacks / Profile)
 common.js             경력 연수 계산 + 페이지 번호 + 키보드로 한 장씩 넘기기
 style.css             스타일
 portfolio.html        구버전 상세 페이지 → index.html#career 로 리다이렉트

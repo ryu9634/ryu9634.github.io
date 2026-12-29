@@ -157,7 +157,6 @@
           </div>
           <ul class="toc">
               <li><a href="#p-damso-match"><b>담소 매칭 시스템</b><span>이분 그래프 최대 가중치 매칭 기반 자동 자리 배치 · 1인 풀스택 운영 서비스</span><i>15</i></a></li>
-              <li><a href="#p-printPP"><b>작품 포트폴리오 사이트</b><span>예술인 작품 관리 CMS · EC2·Nginx·SSL 배포 전 과정 직접 수행</span><i>17</i></a></li>
           </ul>
         </div>
       </div>
@@ -799,69 +798,6 @@
               <li>DB 마이그레이션: 초기에는 별도 DB 서버 없이 현장 운영이 가능하도록 H2 파일 모드(AUTO_SERVER)로 구동하되 PostgreSQL 호환 모드를 유지해 이전 경로를 미리 확보했고, 이후 PostgreSQL로 전환</li>
               <li>경량 실시간 동기화: WebSocket 없이 localStorage 세션 + 4초 폴링으로 좌석/상태 반영, 이벤트 교체 시 세션 자동 무효화</li>
               <li>현장 UX 디테일: QR 온보딩, 좌석 셀 폭에 맞춘 닉네임 가변 폰트 스케일링</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 13. 작품 포트폴리오 사이트 -->
-    <section class="slide slide-project" id="p-printPP" data-nav="projects">
-      <aside class="p-side">
-        <p class="p-kicker"><span class="p-no">13</span><span>개인 프로젝트</span><span class="p-kind side">Side Project</span></p>
-        <h2 class="p-title">작품 포트폴리오 사이트 (예술인 작품 관리 CMS)</h2>
-        <p class="p-lead">예술인 작품 관리 CMS · EC2·Nginx·SSL 배포 전 과정 직접 수행</p>
-        <dl class="p-meta">
-          <dt>기간</dt>
-          <dd>2025년 ~ (개인 사이드 프로젝트)</dd>
-          <dt>기술</dt>
-          <dd class="chips"><span>Java 11</span><span>Spring Boot 2.7</span><span>Spring Security</span><span>JPA</span><span>MariaDB</span><span>Nginx</span><span>AWS EC2</span><span>Cloudflare</span></dd>
-        </dl>
-        <p class="p-links"><a href="https://jaehoonjeong.com" target="_blank" rel="noopener">jaehoonjeong.com</a><a href="https://github.com/ryu9634/profile_display" target="_blank" rel="noopener">GitHub · profile_display</a></p>
-      </aside>
-      <div class="p-main">
-        <div class="p-cols">
-          <article class="blk">
-            <h3>프로젝트 설명</h3>
-            <ul>
-              <li>전시 작업을 위주로 활동하는 예술인을 위한 작품 관리 CMS 기획 및 개발</li>
-              <li>작품 갤러리 및 프로젝트 소개를 중심으로 예술 작품을 효과적으로 전시할 수 있는 UI 구성</li>
-              <li>콘텐츠 담당자가 직접 사이트를 운영할 수 있도록 관리 기능 전반 제공</li>
-            </ul>
-          </article>
-          <article class="blk">
-            <h3>담당 역할</h3>
-            <ul>
-              <li>카테고리 · 게시물(사진 / 아티클 / HTML) 관리 기능 개발</li>
-              <li>다중 이미지 업로드 및 드래그 순서 변경 기능 구현</li>
-              <li>YouTube 임베드 및 리치 텍스트 콘텐츠 작성 기능 구현</li>
-              <li>사이트 디자인 설정을 DB로 관리하여 코드 수정 없이 테마 변경 가능하도록 구성</li>
-              <li>Spring Security 기반 관리자 인증·인가 구현</li>
-              <li>프론트엔드 전체 개발 (HTML / CSS / Vanilla JS)</li>
-            </ul>
-          </article>
-          <article class="blk">
-            <h3>인프라 · 배포 전 과정 직접 수행</h3>
-            <ul>
-              <li>AWS EC2 인스턴스 생성 및 서버 초기 구성</li>
-              <li>systemd 서비스 등록으로 애플리케이션 무중단 기동·재시작 자동화</li>
-              <li>Nginx 리버스 프록시 구성</li>
-              <li>도메인 연결 및 SSL 인증서 적용, Cloudflare를 통한 DNS·보안 설정</li>
-            </ul>
-          </article>
-          <article class="blk">
-            <h3>유지보수</h3>
-            <ul>
-              <li>실사용자 피드백 기반으로 UI/UX 지속 개선</li>
-              <li>콘텐츠 추가·수정 요청에 따른 기능 보완 대응</li>
-            </ul>
-          </article>
-          <article class="blk result">
-            <h3>프로젝트 수행결과</h3>
-            <ul>
-              <li>서버 구성부터 도메인·SSL까지 배포 전 과정을 직접 수행한 인프라 운영 경험 확보</li>
-              <li>Spring Boot · JPA · Spring Security 기반 서비스를 단독으로 설계·구현한 경험</li>
-              <li>실사용자와 직접 소통하며 요구사항을 반영하는 협업 경험</li>
             </ul>
           </article>
         </div>

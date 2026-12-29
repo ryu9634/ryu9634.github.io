@@ -148,7 +148,7 @@
           </div>
           <ul class="toc">
               <li><a href="#p-damso-match"><b>담소 매칭 시스템</b><span>이분 그래프 최대 가중치 매칭 기반 자동 자리 배치 · 실제 매장 행사 적용</span><i>14</i></a></li>
-              <li><a href="#p-book-platform"><b>도서 플랫폼</b><span>도서관 대출 + 전자책 커머스 · 동시성·트랜잭션 경계·토큰 탈취 대응 · 테스트 324개</span><i>16</i></a></li>
+              <li><a href="#p-book-platform"><b>도서 플랫폼</b><span>도서관 대출 + 전자책 커머스 · 동시성·트랜잭션 경계·토큰 탈취 대응</span><i>16</i></a></li>
           </ul>
         </div>
       </div>
@@ -652,7 +652,7 @@
           <dt>기간</dt>
           <dd>2026.05 — 2026.10 · 1인 개발</dd>
           <dt>규모</dt>
-          <dd>엔티티 30 · REST API 152 · 테스트 37(단위 20 + 통합 17)</dd>
+          <dd>엔티티 30 · REST API 152</dd>
           <dt>기술</dt>
           <dd class="chips"><span>Java 21</span><span>Spring Boot 3.3</span><span>JPA</span><span>PostgreSQL</span><span>Flyway</span><span>React</span><span>TypeScript</span><span>Testcontainers</span></dd>
         </dl>
@@ -712,7 +712,7 @@
           <dt>기간</dt>
           <dd>2026.05 — 2026.10 · 1인 개발</dd>
           <dt>규모</dt>
-          <dd>엔티티 30 · REST API 152 · 테스트 37(단위 20 + 통합 17)</dd>
+          <dd>엔티티 30 · REST API 152</dd>
           <dt>기술</dt>
           <dd class="chips"><span>Java 21</span><span>Spring Boot 3.3</span><span>JPA</span><span>PostgreSQL</span><span>Flyway</span><span>React</span><span>TypeScript</span><span>Testcontainers</span></dd>
         </dl>
@@ -780,7 +780,7 @@
           <dt>기간</dt>
           <dd>2026.12 — 현재 · 1인 개발</dd>
           <dt>규모</dt>
-          <dd>독립 서비스 2개 · 실행 앱 4개 · 테이블 28 · 자바 클래스 300여 · 화면 47 · <b>테스트 324</b></dd>
+          <dd>독립 서비스 2개 · 실행 앱 4개 · 테이블 28 · 자바 클래스 300여 · 화면 47</dd>
           <dt>기술</dt>
           <dd class="chips"><span>Java 21</span><span>Spring Boot 4.1</span><span>Spring Security</span><span>JPA</span><span>Oracle 23</span><span>Flyway</span><span>Spring AI</span><span>Testcontainers</span><span>WireMock</span><span>Gradle 멀티모듈</span></dd>
         </dl>
@@ -794,7 +794,7 @@
             <ul>
               <li><b>도서 대출 관리</b> — 종이책 검색, 대출·반납·연장, 예약 대기열, 연체 정지. 관리자는 국립중앙도서관 API로 서지 정보를 불러와 도서 등록</li>
               <li><b>ebook 커머스</b> — 전자책 검색, 장바구니, 주문·결제·부분 환불, 내 서재·뷰어, 리뷰, AI 도서 추천 챗봇</li>
-              <li>Gradle 멀티모듈 모노레포 · 회원/관리자 앱 분리 · 기능 단위 브랜치로 PR 29건</li>
+              <li>Gradle 멀티모듈 모노레포 · 회원/관리자 앱 분리 · 기능 단위 브랜치와 PR로 개발</li>
             </ul>
           </article>
           <article class="blk">
@@ -838,7 +838,7 @@
           <dt>기간</dt>
           <dd>2026.12 — 현재 · 1인 개발</dd>
           <dt>규모</dt>
-          <dd>독립 서비스 2개 · 실행 앱 4개 · 테이블 28 · 자바 클래스 300여 · 화면 47 · <b>테스트 324</b></dd>
+          <dd>독립 서비스 2개 · 실행 앱 4개 · 테이블 28 · 자바 클래스 300여 · 화면 47</dd>
           <dt>기술</dt>
           <dd class="chips"><span>Java 21</span><span>Spring Boot 4.1</span><span>Spring Security</span><span>JPA</span><span>Oracle 23</span><span>Flyway</span><span>Spring AI</span><span>Testcontainers</span><span>WireMock</span><span>Gradle 멀티모듈</span></dd>
         </dl>
@@ -876,7 +876,7 @@
             </ul>
           </article>
           <article class="blk result">
-            <h3>테스트 324개 — 계층별로 다른 방식</h3>
+            <h3>계층별로 다른 방식의 테스트</h3>
             <ul>
               <li>도메인 규칙은 스프링 없이 순수 JUnit, 서비스는 Mockito 단위 테스트</li>
               <li>Repository·마이그레이션은 <b>Testcontainers로 실제 Oracle</b>에서 실행</li>

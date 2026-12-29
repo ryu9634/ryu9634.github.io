@@ -67,10 +67,6 @@ ul {
   color: var(--accent);
 }
 
-.accent-dark {
-  color: var(--primary-light);
-}
-
 /* ===== Header ===== */
 header {
   position: fixed;
@@ -176,15 +172,7 @@ nav a.active {
 }
 
 .slide-cover .kicker {
-  color: var(--primary-dark);
-}
-
-.cover-title {
-  margin: 1rem 0 1.8rem;
-  font-size: 7rem;
-  font-weight: 900;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
   color: var(--primary-dark);
 }
 
@@ -988,10 +976,6 @@ nav a.active {
 
   .slide-cover {
     display: block;
-  }
-
-  .cover-title {
-    font-size: 3.4rem;
   }
 
   .cover-desc {

@@ -156,7 +156,9 @@
             <p class="career-role">업무 외 관심 분야를 직접 기획부터 배포까지 구현</p>
           </div>
           <ul class="toc">
-              <li><a href="#p-damso-match"><b>담소 매칭 시스템</b><span>이분 그래프 최대 가중치 매칭 기반 자동 자리 배치 · 1인 풀스택 운영 서비스</span><i>15</i></a></li>
+              <li><a href="#p-damso-match"><b>담소 매칭 시스템</b><span>이분 그래프 최대 가중치 매칭 기반 자동 자리 배치 · 실제 매장 행사 적용</span><i>15</i></a></li>
+              <li><a href="#p-book-platform"><b>도서 플랫폼</b><span>도서관 대출 + 전자책 커머스 · 동시성·트랜잭션 경계·토큰 탈취 대응 · 테스트 324개</span><i>17</i></a></li>
+              <li><a href="#p-stock-analyzer"><b>Quality Screener</b><span>미국 상장기업 재무 분석 일일 발행 · 서버 없이 GitHub Actions + Pages로 운영</span><i>19</i></a></li>
           </ul>
         </div>
       </div>
@@ -704,11 +706,13 @@
         <p class="p-lead">이분 그래프 최대 가중치 매칭 기반 자동 자리 배치 · 1인 풀스택 운영 서비스</p>
         <dl class="p-meta">
           <dt>기간</dt>
-          <dd>2026년 (개인 사이드 프로젝트)</dd>
+          <dd>2026.05 — 2026.10 · 1인 개발</dd>
+          <dt>규모</dt>
+          <dd>엔티티 30 · REST API 152 · 테스트 37(단위 20 + 통합 17)</dd>
           <dt>기술</dt>
-          <dd class="chips"><span>Java 21</span><span>Spring Boot 3.3</span><span>JPA(Hibernate)</span><span>PostgreSQL</span><span>React 18</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span></dd>
+          <dd class="chips"><span>Java 21</span><span>Spring Boot 3.3</span><span>JPA</span><span>PostgreSQL</span><span>Flyway</span><span>React</span><span>TypeScript</span><span>Testcontainers</span></dd>
         </dl>
-        <p class="p-links"><a href="https://damsobar.kro.kr/" target="_blank" rel="noopener">damsobar.kro.kr</a></p>
+        <p class="p-links"><a href="https://damsobar.kro.kr/" target="_blank" rel="noopener">damsobar.kro.kr</a><a href="https://github.com/ryu9634/damso" target="_blank" rel="noopener">GitHub</a></p>
       </aside>
       <div class="p-main">
         <p class="p-summary">오프라인 소개팅 이벤트의 좌석 배치를 <b>이분 그래프 최대 가중치 매칭 문제로 정형화</b>하고, MBTI 궁합·가치관 유사도를 결합한 100점 스코어링 엔진으로 최적 좌석을 자동 산출. 소규모 데이터 특성을 활용한 완전탐색으로 <b>최적해를 보장</b>하고, 상호 지목 우선순위를 지수 가중치로 표현한 1인 풀스택 프로젝트.</p>
@@ -716,16 +720,18 @@
           <article class="blk">
             <h3>프로젝트 설명</h3>
             <ul>
-              <li>매장 내 소규모(최대 18명, 9남 9여) 호감도 기반 매칭 이벤트를 운영하는 실전 서비스</li>
-              <li>‘사람을 어떻게 최적으로 짝지을 것인가’를 실제 알고리즘으로 풀어낸 것이 핵심</li>
-              <li>관리자는 PC로 단계를 진행하고, 손님은 휴대폰으로 자리 확인·호감도 지목·메시지 전송을 진행하는 실시간 연동 구조</li>
+              <li>18명(남 9 · 여 9)이 한 이벤트에서 자리를 네 번 바꾸는 매장 소개팅 행사를 운영하는 실전 서비스</li>
+              <li>‘누구를 누구 옆에 앉힐지’를 사람이 정하던 결정을 <b>궁합 점수를 최대화하는 할당 문제</b>로 정의해 자동화한 것이 핵심</li>
+              <li>관리자는 PC로 단계를 넘기고, 손님은 휴대폰으로 자리 확인·호감도 지목·메시지 전송을 진행하는 실시간 연동 구조</li>
+              <li><b>실제 매장 행사에 적용</b> — 참가자가 직접 MBTI·가치관 설문을 입력하고 자리 배치를 확인, 마지막에 메시지를 전달</li>
             </ul>
           </article>
           <article class="blk">
             <h3>담당 역할</h3>
             <ul>
-              <li>기획·백엔드·프론트·DB·배포 전 영역을 1인 풀스택으로 개발</li>
-              <li>등록 → 자리 배치(3라운드) → 호감도 지목 → 메시지 → 종료의 7단계 이벤트 운영 흐름 구현</li>
+              <li>기획·백엔드·프론트·DB 설계·테스트 전 영역을 1인 개발</li>
+              <li>등록 → 1차 자리(입력값) → 2차(궁합 최대) → 3차(궁합 최소) → 호감도 지목 → 4차(쌍방 지목 우선) → 메시지 → 종료의 단계별 운영 흐름 구현</li>
+              <li>상시 소개팅(셀렉팅): 프로필 심사 → 좋아요(하루 2명·72시간 만료) → 쌍방 수락 시 이름 공개 → 웹 푸시 알림</li>
               <li>카카오·네이버 OAuth 소셜 로그인 연동</li>
               <li>QR 온보딩(qrcode.react)으로 현장 입장 절차 간소화</li>
               <li>관리자(PC)·손님(모바일) 화면 분리 및 자리 배치도 UI(수동 보정 포함) 구현</li>
@@ -740,9 +746,10 @@
           <article class="blk result">
             <h3>프로젝트 수행결과</h3>
             <ul>
-              <li>이분 매칭·완전탐색 등 알고리즘을 실제 도메인 문제에 적용해 최적해를 보장하는 설계 경험 확보</li>
+              <li>이분 매칭·완전탐색을 실제 도메인 문제에 적용해 최적해를 보장하는 설계 경험 확보</li>
               <li>제약·동점·우선순위를 단일 스코어로 표현하는 모델링 역량(페널티 · 미세 노이즈 · 지수 가중치) 강화</li>
-              <li>기획부터 배포까지 1인 풀스택으로 실서비스를 완성하고, 기술적 의사결정을 근거와 함께 설명할 수 있는 경험 축적</li>
+              <li>알고리즘을 <b>구현과 독립된 브루트포스 오라클</b>과 비교해 ‘최적인가’라는 성질 자체를 테스트하는 방법 습득</li>
+              <li>기획부터 배포까지 1인으로 실서비스를 완성하고, 기술적 의사결정을 근거와 함께 설명할 수 있는 경험 축적</li>
             </ul>
           </article>
         </div>
@@ -757,11 +764,13 @@
         <p class="p-lead">이분 그래프 최대 가중치 매칭 기반 자동 자리 배치 · 1인 풀스택 운영 서비스</p>
         <dl class="p-meta">
           <dt>기간</dt>
-          <dd>2026년 (개인 사이드 프로젝트)</dd>
+          <dd>2026.05 — 2026.10 · 1인 개발</dd>
+          <dt>규모</dt>
+          <dd>엔티티 30 · REST API 152 · 테스트 37(단위 20 + 통합 17)</dd>
           <dt>기술</dt>
-          <dd class="chips"><span>Java 21</span><span>Spring Boot 3.3</span><span>JPA(Hibernate)</span><span>PostgreSQL</span><span>React 18</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span></dd>
+          <dd class="chips"><span>Java 21</span><span>Spring Boot 3.3</span><span>JPA</span><span>PostgreSQL</span><span>Flyway</span><span>React</span><span>TypeScript</span><span>Testcontainers</span></dd>
         </dl>
-        <p class="p-links"><a href="https://damsobar.kro.kr/" target="_blank" rel="noopener">damsobar.kro.kr</a></p>
+        <p class="p-links"><a href="https://damsobar.kro.kr/" target="_blank" rel="noopener">damsobar.kro.kr</a><a href="https://github.com/ryu9634/damso" target="_blank" rel="noopener">GitHub</a></p>
       </aside>
       <div class="p-main dense">
         <div class="p-cols">
@@ -770,17 +779,19 @@
             <ul>
               <li>‘남녀를 궁합 좋은 순으로 옆자리에 앉힌다’는 요구사항을 고전적 할당 문제(Assignment Problem)로 정형화 — 남성 N명 × 여성 M명을 노드, 쌍별 궁합 점수를 간선 가중치로 하는 이분 그래프 최대 가중치 완전 매칭</li>
               <li>좌석이 최대 9석(n ≤ 9)인 소규모 특성을 활용해 순열 완전탐색으로 근사가 아닌 정확한 최적해(exact optimum)를 보장 — 헝가리안 알고리즘(O(n³))의 구현 복잡도 대신 문제 규모에 맞는 실용적 도구 선택</li>
-              <li>제약을 ‘점수 하나’로 표현: 이전 라운드 좌석 회피는 -1e15 소프트 페널티, 동점 무한 편향 방지는 미세 노이즈 타이브레이킹, 자리별 성별 슬롯 반전은 로직에 흡수</li>
+              <li>제약을 ‘점수 하나’로 표현: 이전 라운드 좌석 회피는 -1e15 소프트 페널티, 동점 편향 방지는 미세 노이즈 타이브레이킹</li>
+              <li><b>성비가 안 맞으면 뒤에 등록한 사람이 늘 빠지던 버그</b> — ‘짝 없음’ 가상 열을 채워 정사각 행렬로 만들어 해결</li>
             </ul>
           </article>
           <article class="blk">
-            <h3>3단계 라운드 전략 에스컬레이션</h3>
+            <h3>회차별 전략 — 점수 행렬만 바꾸고 탐색은 공유</h3>
             <ul>
               <li>1차 — 손님이 입력한 좌석 그대로 초기 배치</li>
-              <li>2차 — 여성 위치 고정 + 남성만 궁합 점수 최대화로 재배치(이전 자리 회피)</li>
-              <li>3차 — 상호 지목 관계를 4개 티어로 나눠 1000^(tier-1) 지수 가중치 부여 (쌍방 1순위 → 1·2순위 교차/쌍방 2순위 → 단방 지목 → 미지목)</li>
-              <li>지수 간격으로 ‘상위 티어 1쌍이 하위 티어 몇 쌍을 합쳐도 무조건 우선’되는 사전식 순서(lexicographic ordering)를 단일 점수 하나로 표현</li>
-              <li>점수 행렬 구성만 라운드별로 바꾸고 완전탐색 코어는 공유 — 하나의 엔진을 재사용하는 설계</li>
+              <li>2차 — 궁합 점수 최대화로 재배치(이전 자리 회피)</li>
+              <li>3차 — 궁합 <b>최소</b>화. 2차 계산에서 <b>부호만 뒤집어</b> 재사용</li>
+              <li>4차 — 상호 지목 관계를 등급으로 나눠 <code>16^등급</code> 지수 가중치 부여</li>
+              <li>지수 간격 덕에 ‘상위 등급 1쌍이 하위 등급 몇 쌍을 합쳐도 무조건 우선’되는 사전식 순서를 <b>단일 점수 하나로</b> 표현</li>
+              <li>탐색부를 메서드 하나로 격리해 헝가리안 알고리즘 등으로 교체 가능하게 유지</li>
             </ul>
           </article>
           <article class="blk">
@@ -792,12 +803,193 @@
             </ul>
           </article>
           <article class="blk">
-            <h3>아키텍처 & 운영 관점 의사결정</h3>
+            <h3>검색이 되는 개인정보 암호화</h3>
             <ul>
-              <li>풀스택 단일 배포: 백엔드가 React 빌드 결과물 정적 서빙 → 단일 JAR 배포</li>
-              <li>DB 마이그레이션: 초기에는 별도 DB 서버 없이 현장 운영이 가능하도록 H2 파일 모드(AUTO_SERVER)로 구동하되 PostgreSQL 호환 모드를 유지해 이전 경로를 미리 확보했고, 이후 PostgreSQL로 전환</li>
-              <li>경량 실시간 동기화: WebSocket 없이 localStorage 세션 + 4초 폴링으로 좌석/상태 반영, 이벤트 교체 시 세션 자동 무효화</li>
-              <li>현장 UX 디테일: QR 온보딩, 좌석 셀 폭에 맞춘 닉네임 가변 폰트 스케일링</li>
+              <li>실명·전화번호를 <b>AES-256-GCM</b>으로 컬럼 단위 암호화. JPA <code>AttributeConverter</code>로 붙여 서비스 코드는 평문만 다룸</li>
+              <li>무작위 IV를 쓰면 <code>findByPhone()</code>이 동작하지 않아, <b>IV를 평문의 HMAC으로 만드는 결정적 암호화</b>를 선택</li>
+              <li>대가로 ‘같은 값끼리 같다’는 정보는 드러남 — 중복 가입 차단에 등호 조회가 필요해 <b>트레이드오프를 알고 선택</b></li>
+            </ul>
+          </article>
+          <article class="blk">
+            <h3>인증 경계와 테스트</h3>
+            <ul>
+              <li>사용자 3종을 <code>api/admin</code>·<code>api/app</code>·<code>api/guest</code>로 나눠 <b>컨트롤러 위치만 보면 인증 방식을 알 수 있게</b> 설계</li>
+              <li>JWT 대신 DB 저장 토큰 — 관리자가 회원을 차단하면 즉시 로그아웃돼야 하기 때문</li>
+              <li>Testcontainers로 실제 PostgreSQL을 띄워 앱 전체를 HTTP로 호출하는 통합 테스트, Flyway가 스키마를 만들고 Hibernate는 <code>validate</code>만</li>
+              <li>경량 실시간 동기화: WebSocket 없이 4초 폴링으로 좌석·상태 반영, 이벤트 교체 시 세션 자동 무효화</li>
+            </ul>
+          </article>
+          <article class="blk result">
+            <h3>트러블슈팅 — 로컬은 통과, PostgreSQL에서만 500</h3>
+            <ul>
+              <li><b>증상</b> — 앱에서 등록하면 500, 관리자 화면에서는 정상. 로컬에서는 재현되지 않음</li>
+              <li><b>원인</b> — 클래스에 <code>@Transactional(readOnly = true)</code>가 걸린 상태에서 쓰기 메서드 하나에 <code>@Transactional</code>이 빠짐. PostgreSQL은 읽기 전용 트랜잭션의 INSERT를 거부(SQLState 25006)하지만 로컬 H2는 강제하지 않아 테스트가 통과</li>
+              <li><b>해결</b> — 쓰기 트랜잭션을 붙이고 같은 패턴을 전수 점검</li>
+              <li><b>교훈</b> — 운영보다 관대한 DB로 하는 테스트는 위험하다. 이후 H2를 제거하고 개발·테스트를 PostgreSQL로 통일</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. 도서 플랫폼 -->
+    <section class="slide slide-project" id="p-book-platform" data-nav="projects">
+      <aside class="p-side">
+        <p class="p-kicker"><span class="p-no">13</span><span>개인 프로젝트</span><span class="p-kind side">Side Project</span></p>
+        <h2 class="p-title">도서 플랫폼</h2>
+        <p class="p-lead">도서관 대출 시스템과 전자책 커머스, 두 서비스를 설계부터 테스트·배포 구성까지 1인 개발</p>
+        <dl class="p-meta">
+          <dt>기간</dt>
+          <dd>2026.12 — 현재 · 1인 개발</dd>
+          <dt>규모</dt>
+          <dd>독립 서비스 2개 · 실행 앱 4개 · 테이블 28 · 자바 클래스 300여 · 화면 47 · <b>테스트 324</b></dd>
+          <dt>기술</dt>
+          <dd class="chips"><span>Java 21</span><span>Spring Boot 4.1</span><span>Spring Security</span><span>JPA</span><span>Oracle 23</span><span>Flyway</span><span>Spring AI</span><span>Testcontainers</span><span>WireMock</span><span>Gradle 멀티모듈</span></dd>
+        </dl>
+        <p class="p-links"><a href="https://github.com/ryu9634/book-platform" target="_blank" rel="noopener">GitHub</a></p>
+      </aside>
+      <div class="p-main">
+        <p class="p-summary">기능 수를 늘리기보다 <b>실무에서 사고가 나는 지점</b>을 정확히 다루는 데 집중한 백엔드 개인 프로젝트. 동시 요청, 결제와 외부 호출의 트랜잭션 경계, 인증 토큰 탈취, 유료 API 비용 통제를 각각 어떻게 막았는지를 테스트로 증명하는 것이 목표.</p>
+        <div class="p-cols">
+          <article class="blk">
+            <h3>프로젝트 설명</h3>
+            <ul>
+              <li><b>도서 대출 관리</b> — 종이책 검색, 대출·반납·연장, 예약 대기열, 연체 정지. 관리자는 국립중앙도서관 API로 서지 정보를 불러와 도서 등록</li>
+              <li><b>ebook 커머스</b> — 전자책 검색, 장바구니, 주문·결제·부분 환불, 내 서재·뷰어, 리뷰, AI 도서 추천 챗봇</li>
+              <li>Gradle 멀티모듈 모노레포 · 회원/관리자 앱 분리 · 기능 단위 브랜치로 PR 29건</li>
+            </ul>
+          </article>
+          <article class="blk">
+            <h3>동시 요청에서도 깨지지 않는 대출과 결제</h3>
+            <ul>
+              <li>남은 한 권을 여러 명이 동시에 대출 → <b>낙관적 락</b>(<code>@Version</code>). 스레드 동시 실행 테스트로 1건만 성공하는 것을 확인</li>
+              <li>같은 주문에 결제 요청이 두 번 → 주문 행을 <b>비관적 락</b>으로 잠근 뒤 상태 확인</li>
+              <li>충돌 빈도에 따라 락을 다르게 선택 — 대출은 충돌이 드물어 낙관적, 결제는 반드시 막아야 해서 비관적</li>
+              <li>중복 구매·중복 리뷰는 UNIQUE 제약을 최후 방어선으로 두고 비즈니스 예외로 변환</li>
+            </ul>
+          </article>
+          <article class="blk">
+            <h3>결제·환불 — 외부 호출은 트랜잭션 밖에서</h3>
+            <ul>
+              <li>PG 호출을 트랜잭션 안에서 하면 응답을 기다리는 동안 DB 커넥션과 락을 붙잡음</li>
+              <li>PG 승인 → (트랜잭션) 주문 잠금·결제 반영·서재 지급 순으로 분리하고, DB 반영이 실패하면 <b>PG 승인을 취소하는 보상 처리</b></li>
+              <li>환불은 결제 후 7일 이내·미열람 항목만 허용하는 주문 항목 단위 부분 환불</li>
+            </ul>
+          </article>
+          <article class="blk result">
+            <h3>인증 — 화면은 세션, API는 JWT</h3>
+            <ul>
+              <li><code>SecurityFilterChain</code>을 둘로 나눠 화면은 세션 + CSRF, API는 무상태 JWT</li>
+              <li>Access 30분 + Refresh 7일. Refresh Token은 <b>쓸 때마다 교체</b>하고, 이미 쓴 토큰이 다시 오면 탈취로 보고 그 회원의 토큰을 전부 무효화</li>
+              <li>토큰 원문은 저장하지 않고 SHA-256 해시만 저장</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. 도서 플랫폼 (이어서) -->
+    <section class="slide slide-project" id="p-book-platform-2" data-nav="projects">
+      <aside class="p-side">
+        <p class="p-kicker"><span class="p-no">13</span><span>개인 프로젝트</span><span class="p-kind side">Side Project</span></p>
+        <h2 class="p-title">도서 플랫폼 <span class="p-cont">(이어서)</span></h2>
+        <p class="p-lead">도서관 대출 시스템과 전자책 커머스, 두 서비스를 설계부터 테스트·배포 구성까지 1인 개발</p>
+        <dl class="p-meta">
+          <dt>기간</dt>
+          <dd>2026.12 — 현재 · 1인 개발</dd>
+          <dt>규모</dt>
+          <dd>독립 서비스 2개 · 실행 앱 4개 · 테이블 28 · 자바 클래스 300여 · 화면 47 · <b>테스트 324</b></dd>
+          <dt>기술</dt>
+          <dd class="chips"><span>Java 21</span><span>Spring Boot 4.1</span><span>Spring Security</span><span>JPA</span><span>Oracle 23</span><span>Flyway</span><span>Spring AI</span><span>Testcontainers</span><span>WireMock</span><span>Gradle 멀티모듈</span></dd>
+        </dl>
+        <p class="p-links"><a href="https://github.com/ryu9634/book-platform" target="_blank" rel="noopener">GitHub</a></p>
+      </aside>
+      <div class="p-main dense">
+        <div class="p-cols">
+          <article class="blk">
+            <h3>AI 도서 추천 챗봇 (Spring AI + Claude)</h3>
+            <ul>
+              <li>LLM이 없는 책을 지어냄 → 도구 호출(<code>@Tool</code>)로 DB 검색만 열어 주고 <b>판매 중인 책만</b> 추천하도록 제한</li>
+              <li>모델이 남의 정보를 조회할 수 있음 → 회원 번호를 도구 인자로 받지 않고 서버가 <code>ToolContext</code>로 주입</li>
+              <li>유료 API 비용 통제 → 계정별 일일 토큰 한도 · 서비스 전체 한도 · 관리자 즉시 중단 스위치 · 질문 길이/연타/검색 횟수 상한</li>
+              <li>동시 요청에서 사용량 누락 → Oracle <code>MERGE</code> 한 문장으로 생성과 누적을 원자적으로 처리</li>
+              <li>프롬프트 수정마다 재배포 → 시스템 프롬프트를 DB에 두고 관리자 화면에서 수정, 변경 이력 보관</li>
+              <li>테스트가 실제 API에 의존 → 모델 호출을 포트 인터페이스로 감싸 테스트에서는 대역으로 교체</li>
+            </ul>
+          </article>
+          <article class="blk">
+            <h3>외부 API와 서비스 간 통신</h3>
+            <ul>
+              <li><b>국립중앙도서관 API</b> — 연결·응답 타임아웃, HTTP 200이어도 본문의 오류 코드 확인, 인증키가 든 URL을 로그에 남기지 않음</li>
+              <li><b>ebook → 도서관</b> — HTTP Interface로 인기 도서를 조회해 같은 ISBN의 전자책을 추천. 도서관 서비스가 죽어도 메인 화면이 뜨도록 짧은 타임아웃 + 캐시 + fallback</li>
+              <li>두 경우 모두 <b>WireMock</b>으로 정상·오류·지연을 재현해 테스트</li>
+            </ul>
+          </article>
+          <article class="blk">
+            <h3>DB 설계와 조회 성능</h3>
+            <ul>
+              <li>FK 제약 없는 설계 — 참조 무결성은 서비스에서 검증하고 참조 컬럼마다 인덱스. 삭제는 상태 변경(소프트 삭제)</li>
+              <li>Flyway로 스키마 관리, Hibernate는 <code>validate</code>만. 테스트도 같은 마이그레이션으로 스키마 생성</li>
+              <li>N+1 제거 — 목록은 JPQL 조인 + DTO Projection, 컬렉션 페이징은 <code>default_batch_fetch_size</code></li>
+              <li><code>open-in-view: false</code>로 지연 로딩을 서비스 계층에서 끝내고 엔티티를 컨트롤러 밖으로 내보내지 않음</li>
+            </ul>
+          </article>
+          <article class="blk result">
+            <h3>테스트 324개 — 계층별로 다른 방식</h3>
+            <ul>
+              <li>도메인 규칙은 스프링 없이 순수 JUnit, 서비스는 Mockito 단위 테스트</li>
+              <li>Repository·마이그레이션은 <b>Testcontainers로 실제 Oracle</b>에서 실행</li>
+              <li>컨트롤러는 <code>@WebMvcTest</code> + 실제 보안 설정(인증·CSRF·검증)</li>
+              <li>핵심 시나리오는 대출-반납, 주문-결제-환불 통합 테스트 + 동시 요청 테스트</li>
+              <li>대출 한도·연체 정지·중복 결제·환불 조건 같은 핵심 규칙은 <b>실패 케이스를 반드시 포함</b>. GitHub Actions가 PR마다 실행</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. Quality Screener -->
+    <section class="slide slide-project" id="p-stock-analyzer" data-nav="projects">
+      <aside class="p-side">
+        <p class="p-kicker"><span class="p-no">14</span><span>개인 프로젝트</span><span class="p-kind side">Side Project</span></p>
+        <h2 class="p-title">Quality Screener</h2>
+        <p class="p-lead">미국 상장기업 전체를 재무 기반으로 매일 분석해 투자 매력도 순위를 발행하는 서버리스 파이프라인</p>
+        <dl class="p-meta">
+          <dt>기간</dt>
+          <dd>2026.12 — 현재 · 1인 개발</dd>
+          <dt>운영</dt>
+          <dd>GitHub Actions 일일 실행 · GitHub Pages 배포 · <b>서버 없이 무료 운영</b></dd>
+          <dt>기술</dt>
+          <dd class="chips"><span>Python</span><span>GitHub Actions</span><span>GitHub Pages</span><span>재무 API</span></dd>
+        </dl>
+        <p class="p-links"><a href="https://github.com/ryu9634/stock-analyzer" target="_blank" rel="noopener">GitHub</a></p>
+      </aside>
+      <div class="p-main">
+        <p class="p-summary">단기 매매 신호를 찾는 도구가 아니라 <b>좋은 기업을 합리적인 가격에</b> 찾는 것이 목적. 수익성·재무건전성·성장성·밸류에이션 네 축을 0~100점으로 환산해 가중 평균하고, 결과를 매일 웹 대시보드로 발행합니다.</p>
+        <div class="p-cols">
+          <article class="blk">
+            <h3>점수 체계 — 퀄리티 중심 혼합 방식</h3>
+            <ul>
+              <li><b>수익성 35%</b> — ROE, ROIC, 영업이익률, 순이익률, 총마진</li>
+              <li><b>재무건전성 25%</b> — 부채비율, 유동비율, 순부채/EBITDA, FCF마진, 현금비중</li>
+              <li><b>성장성 25%</b> — 매출·이익 성장률, 분기 이익성장, 1년 주가추세</li>
+              <li><b>밸류에이션 15%</b> — PER, PBR, PEG, EV/EBITDA, FCF수익률</li>
+              <li>각 항목을 0~100점으로 환산한 뒤 가중 평균해 A+ ~ C 등급으로 분류</li>
+            </ul>
+          </article>
+          <article class="blk">
+            <h3>서버 없는 운영</h3>
+            <ul>
+              <li>GitHub Actions 스케줄이 매일 분석을 실행하고 결과를 저장소에 커밋</li>
+              <li>GitHub Pages가 그 결과를 그대로 대시보드로 서빙 — <b>인프라 비용 0</b></li>
+              <li>실행 이력이 커밋으로 남아 날짜별 결과를 추적 가능</li>
+            </ul>
+          </article>
+          <article class="blk result">
+            <h3>프로젝트 수행결과</h3>
+            <ul>
+              <li>정기 실행·데이터 수집·발행까지를 관리형 인프라 없이 구성한 경험</li>
+              <li>다지표를 공통 척도로 환산해 가중 합산하는 스코어링 설계 경험 — 담소의 매칭 스코어링과 같은 접근을 다른 도메인에 적용</li>
             </ul>
           </article>
         </div>

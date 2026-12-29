@@ -56,7 +56,7 @@
       <ul class="cover-stats">
         <li><b class="js-career" data-career-start="2022-04">4년 9개월</b><span>백엔드 개발 경력<br>2022.04부터 현재까지</span></li>
         <li><b>10<small>개</small></b><span>실무에서 담당한 시스템<br>공공 도서관, 구청 통합홈페이지</span></li>
-        <li><b>3<small>개</small></b><span>사이드 프로젝트<br>기획부터 배포까지 1인 개발</span></li>
+        <li><b>2<small>개</small></b><span>사이드 프로젝트<br>기획부터 배포까지 1인 개발</span></li>
         <li><b>2024</b><span>랜드소프트<br>우수사원 선정</span></li>
       </ul>
       <p class="cover-hint">스크롤 또는 방향키로 한 장씩 넘겨 보세요</p>
@@ -157,7 +157,6 @@
           <ul class="toc">
               <li><a href="#p-damso-match"><b>담소 매칭 시스템</b><span>이분 그래프 최대 가중치 매칭 기반 자동 자리 배치 · 실제 매장 행사 적용</span><i>15</i></a></li>
               <li><a href="#p-book-platform"><b>도서 플랫폼</b><span>도서관 대출 + 전자책 커머스 · 동시성·트랜잭션 경계·토큰 탈취 대응 · 테스트 324개</span><i>17</i></a></li>
-              <li><a href="#p-stock-analyzer"><b>Quality Screener</b><span>미국 상장기업 재무 분석 일일 발행 · 서버 없이 GitHub Actions + Pages로 운영</span><i>19</i></a></li>
           </ul>
         </div>
       </div>
@@ -932,54 +931,6 @@
               <li>컨트롤러는 <code>@WebMvcTest</code> + 실제 보안 설정(인증·CSRF·검증)</li>
               <li>핵심 시나리오는 대출-반납, 주문-결제-환불 통합 테스트 + 동시 요청 테스트</li>
               <li>대출 한도·연체 정지·중복 결제·환불 조건 같은 핵심 규칙은 <b>실패 케이스를 반드시 포함</b>. GitHub Actions가 PR마다 실행</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 14. Quality Screener -->
-    <section class="slide slide-project" id="p-stock-analyzer" data-nav="projects">
-      <aside class="p-side">
-        <p class="p-kicker"><span class="p-no">14</span><span>개인 프로젝트</span><span class="p-kind side">Side Project</span></p>
-        <h2 class="p-title">Quality Screener</h2>
-        <p class="p-lead">미국 상장기업 전체를 재무 기반으로 매일 분석해 투자 매력도 순위를 발행하는 서버리스 파이프라인</p>
-        <dl class="p-meta">
-          <dt>기간</dt>
-          <dd>2026.12 — 현재 · 1인 개발</dd>
-          <dt>운영</dt>
-          <dd>GitHub Actions 일일 실행 · GitHub Pages 배포 · <b>서버 없이 무료 운영</b></dd>
-          <dt>기술</dt>
-          <dd class="chips"><span>Python</span><span>GitHub Actions</span><span>GitHub Pages</span><span>재무 API</span></dd>
-        </dl>
-        <p class="p-links"><a href="https://github.com/ryu9634/stock-analyzer" target="_blank" rel="noopener">GitHub</a></p>
-      </aside>
-      <div class="p-main">
-        <p class="p-summary">단기 매매 신호를 찾는 도구가 아니라 <b>좋은 기업을 합리적인 가격에</b> 찾는 것이 목적. 수익성·재무건전성·성장성·밸류에이션 네 축을 0~100점으로 환산해 가중 평균하고, 결과를 매일 웹 대시보드로 발행합니다.</p>
-        <div class="p-cols">
-          <article class="blk">
-            <h3>점수 체계 — 퀄리티 중심 혼합 방식</h3>
-            <ul>
-              <li><b>수익성 35%</b> — ROE, ROIC, 영업이익률, 순이익률, 총마진</li>
-              <li><b>재무건전성 25%</b> — 부채비율, 유동비율, 순부채/EBITDA, FCF마진, 현금비중</li>
-              <li><b>성장성 25%</b> — 매출·이익 성장률, 분기 이익성장, 1년 주가추세</li>
-              <li><b>밸류에이션 15%</b> — PER, PBR, PEG, EV/EBITDA, FCF수익률</li>
-              <li>각 항목을 0~100점으로 환산한 뒤 가중 평균해 A+ ~ C 등급으로 분류</li>
-            </ul>
-          </article>
-          <article class="blk">
-            <h3>서버 없는 운영</h3>
-            <ul>
-              <li>GitHub Actions 스케줄이 매일 분석을 실행하고 결과를 저장소에 커밋</li>
-              <li>GitHub Pages가 그 결과를 그대로 대시보드로 서빙 — <b>인프라 비용 0</b></li>
-              <li>실행 이력이 커밋으로 남아 날짜별 결과를 추적 가능</li>
-            </ul>
-          </article>
-          <article class="blk result">
-            <h3>프로젝트 수행결과</h3>
-            <ul>
-              <li>정기 실행·데이터 수집·발행까지를 관리형 인프라 없이 구성한 경험</li>
-              <li>다지표를 공통 척도로 환산해 가중 합산하는 스코어링 설계 경험 — 담소의 매칭 스코어링과 같은 접근을 다른 도메인에 적용</li>
             </ul>
           </article>
         </div>

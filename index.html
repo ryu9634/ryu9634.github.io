@@ -20,6 +20,9 @@
   <meta name="twitter:image" content="https://ryu9634.github.io/og-image.png" />
 
   <link href="style.css" rel="stylesheet" />
+  <!-- 본문 한글은 Pretendard(화면용 한글 서체), 실패하면 Noto Sans KR 로 폴백 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -678,15 +681,6 @@
               <li>상시 소개팅(셀렉팅): 프로필 심사 → 좋아요(하루 2명·72시간 만료) → 쌍방 수락 시 이름 공개 → 웹 푸시 알림</li>
             </ul>
           </article>
-          <article class="blk">
-            <h3>화면과 현장 운영</h3>
-            <ul>
-              <li>카카오·네이버 OAuth 소셜 로그인 연동</li>
-              <li>QR 온보딩(qrcode.react)으로 현장 입장 절차 간소화</li>
-              <li>관리자(PC)·손님(모바일) 화면 분리 및 자리 배치도 UI(수동 보정 포함) 구현</li>
-              <li>현장 운영 피드백을 받아 매칭 파라미터와 UI를 개선</li>
-            </ul>
-          </article>
           <article class="blk result">
             <h3>프로젝트 수행결과</h3>
             <ul>
@@ -696,6 +690,10 @@
               <li>기획부터 배포까지 1인으로 실서비스를 완성하고, 기술적 의사결정을 근거와 함께 설명할 수 있는 경험 축적</li>
             </ul>
           </article>
+          <figure class="p-shot">
+          <img src="assets/shots/damso-seats.jpg" alt="관리자 자리 배치도 화면 — 1~4차 자리 탭과 ⊏자 18셀 배치도" loading="lazy" width="900" height="562">
+          <figcaption>자동 배치 결과 — 1~4차 탭, 매칭 점수 최대화</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -789,14 +787,10 @@
       <div class="p-main">
         <p class="p-summary">기능 수를 늘리기보다 <b>실무에서 사고가 나는 지점</b>을 정확히 다루는 데 집중한 백엔드 개인 프로젝트. 동시 요청, 결제와 외부 호출의 트랜잭션 경계, 인증 토큰 탈취, 유료 API 비용 통제를 각각 어떻게 막았는지를 테스트로 증명하는 것이 목표.</p>
         <div class="p-cols">
-          <article class="blk">
-            <h3>프로젝트 설명</h3>
-            <ul>
-              <li><b>도서 대출 관리</b> — 종이책 검색, 대출·반납·연장, 예약 대기열, 연체 정지. 관리자는 국립중앙도서관 API로 서지 정보를 불러와 도서 등록</li>
-              <li><b>ebook 커머스</b> — 전자책 검색, 장바구니, 주문·결제·부분 환불, 내 서재·뷰어, 리뷰, AI 도서 추천 챗봇</li>
-              <li>Gradle 멀티모듈 모노레포 · 회원/관리자 앱 분리 · 기능 단위 브랜치와 PR로 개발</li>
-            </ul>
-          </article>
+          <figure class="p-shot">
+          <img src="assets/shots/book-payment.jpg" alt="ebook 결제 화면 — 승인·실패·취소 흐름" loading="lazy" width="900" height="570">
+          <figcaption>결제 — PG 승인과 DB 반영을 분리</figcaption>
+          </figure>
           <article class="blk">
             <h3>동시 요청에서도 깨지지 않는 대출과 결제</h3>
             <ul>

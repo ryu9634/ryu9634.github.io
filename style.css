@@ -18,7 +18,7 @@
   --radius: 1rem;
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --font-en: 'Poppins', sans-serif;
-  --font-kr: 'Noto Sans KR', sans-serif;
+  --font-kr: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -461,6 +461,30 @@ nav a.active {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 0;
+}
+
+/* 실제 화면 캡처 — 본문 컬럼 안에서 한 단 폭을 쓴다 */
+.p-shot {
+  break-inside: avoid;
+  margin: 0;
+  min-width: 0;
+}
+
+.p-shot img {
+  display: block;
+  width: 62%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--bg-alt);
+  background: #fff;
+}
+
+.p-shot figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 .p-kicker {
@@ -576,6 +600,12 @@ nav a.active {
 /* "(이어서)" 장: 첫 장과 이름·설명 위치가 같도록 자리만 차지한다 */
 .p-ghost {
   visibility: hidden;
+}
+
+/* 이어지는 장에서도 캡처는 보여준다.
+   자리 채움 블록의 높이는 그대로라 첫 장과 제목 위치가 계속 맞는다. */
+.p-ghost .p-shot {
+  visibility: visible;
 }
 
 .p-main {
